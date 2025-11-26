@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vulnerable Educational PoC</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .warning { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Vulnerable Search Functionality</h1>
+    <p class="warning">
+        This page is intentionally vulnerable for educational purposes (simulates a lack of input sanitization reflecting user's 'q' parameter).
+    </p>
+
+    <p>You searched for: 
+        <!-- VULNERABLE SPOT where the script will be injected -->
+        <span id="search_term" style="font-weight: bold;"></span>
+    </p>
+
+    <script>
+        // === Simulation of Vulnerable Server Behavior ===
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get('q');
+        
+        if (query) {
+            // By using innerHTML, we allow script content to execute
+            document.getElementById('search_term').innerHTML = decodeURIComponent(query);
+        } else {
+            document.getElementById('search_term').textContent = "[No search term provided]";
+        }
+
+        // === Set a Dummy Cookie (The "Info" to Steal) ===
+        document.cookie = "sessionID=ABC123XYZ789; Max-Age=3600; path=/";
+    </script>
+
+</body>
+</html>
